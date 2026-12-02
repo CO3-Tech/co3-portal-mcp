@@ -1,8 +1,8 @@
 ---
 name: delivery-status
-description: "Where a delivery is and whether it will be late. Use for: where is my load or tracking; has it arrived; is it late; when will it get there; ETA; missed window; which deliveries are late today. Not for temperature (cold-chain-check, cold-chain-journey), driver hours (driver-hours-check) or why a stop took long (dwell-and-detention)."
+description: "Where a delivery is and whether it will be late. Use for: where is my load or tracking; has it arrived; is it late; when will it get there; ETA; missed window; which deliveries are late today; which trackings need attention or have no plate. Not for temperature (cold-chain-check, cold-chain-journey), driver hours (driver-hours-check) or why a stop took long (dwell-and-detention)."
 metadata:
-  tools: search_trackings, get_tracking, get_tracking_eta, investigate_tracking
+  tools: search_trackings, get_tracking, get_tracking_eta, investigate_tracking, count_trackings
 ---
 
 # Delivery status
@@ -36,6 +36,19 @@ planned times) and ask which.
    plate or name.
 4. Report the late ones first: a missed stop, a stop CO3 marks late, or an ETA after the
    window's end.
+
+**"Which trackings need attention?"** (the portal's Needs attention: a plate, carrier or stop
+problem the company can fix, or an AI plate suggestion to decide): `search_trackings` with
+`needsAttention: "all"`, or one kind when the user names it. "How many?": `count_trackings`,
+its `now.needsAttention`. **"Which plate did the AI propose?"**: `search_trackings` with
+`needsAttention: "license_plate_suggestion"`, then each tracking's `pendingPlateSuggestion`: a
+suggestion waiting for the shipper's decision in the portal, not the tracking's asset, so never use it
+for a position, ETA or temperature. `assetsAddedByAi` are plates the AI already put on it. Only the
+shipper sees either; their absence for a carrier is not "none". "How many suggestions wait for me?":
+`count_trackings`, its `now.licensePlateSuggestionsToReview` (null: suggestions are off and none
+waits; absent: CO3 does not report it here, so give no number).
+**"Which have no plate?"**: `search_trackings` with `missingPlate: true` and
+`statuses: ["scheduled", "ongoing"]`, unless the user asks about past trips.
 
 ## Reading the result
 

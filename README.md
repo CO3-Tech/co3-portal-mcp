@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CO3-Tech/co3-portal-mcp/releases/latest"><img alt="Version" src="https://img.shields.io/badge/version-1.0.9-121A1B"></a>
+  <a href="https://github.com/CO3-Tech/co3-portal-mcp/releases/latest"><img alt="Version" src="https://img.shields.io/badge/version-1.0.10-121A1B"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-121A1B"></a>
   <a href="https://co3.io"><img alt="co3.io" src="https://img.shields.io/badge/co3.io-visit-121A1B"></a>
 </p>
@@ -108,7 +108,8 @@ codex mcp login co3-portal
 [**Install in VS Code**](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522co3-portal%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.co3.tech%252Fportal-mcp%2522%257D)
 
 Or add `CO3-Tech/co3-portal-mcp` to the `chat.plugins.marketplaces` setting and install **CO3 Portal**
-for the skills as well.
+for the skills as well. VS Code signs in through your own computer; VS Code in the browser
+(vscode.dev, Codespaces) cannot connect, and a window connected to a remote machine may not.
 
 ### GitHub Copilot CLI
 
@@ -142,8 +143,14 @@ connect with their own CO3 portal account.
 ### Any other MCP client
 
 Add a **remote MCP server** that uses the **Streamable HTTP** transport, at the connection
-address. Sign-in uses OAuth with dynamic client registration, so no client id or secret is
-needed. You sign in with your CO3 portal account.
+address. Sign-in uses OAuth with dynamic client registration or a client metadata document, so
+no client id or secret is needed. You sign in with your CO3 portal account. For your safety, CO3
+returns a sign-in only to your own computer or to the AI clients named above; if a web-based AI
+client you use is refused, [tell us](https://github.com/CO3-Tech/co3-portal-mcp/issues).
+
+Connecting an AI client always asks for your CO3 password, even when you are signed in to the
+portal. Allow a connection only when you pressed Connect in your own AI client just now; if the
+consent page opened from a link someone sent you, choose Deny.
 
 ### Skills without the plugin
 
@@ -156,8 +163,10 @@ as a zip file.
 ### Not supported yet
 
 - **Microsoft 365 Copilot declarative agents** need a client secret issued at registration,
-  which CO3 Portal does not issue. Use **Microsoft Copilot Studio** with the connection
-  address instead.
+  which CO3 Portal does not issue.
+- **Microsoft Copilot Studio**: each custom connector returns to a callback of its own, which
+  CO3 accepts only for a connector it has approved. [Ask us](https://github.com/CO3-Tech/co3-portal-mcp/issues)
+  if you need it.
 - **GitHub Copilot coding agent** does not support remote servers that sign in with OAuth.
 
 ## Skills
@@ -206,5 +215,5 @@ Your assistant chooses the skill. You only ask the question.
 
 ---
 
-<sub>CO3 Portal 1.0.9 · © CO3 · Plugin files licensed under the [Apache License 2.0](LICENSE).
+<sub>CO3 Portal 1.0.10 · © CO3 · Plugin files licensed under the [Apache License 2.0](LICENSE).
 This repository is published automatically from CO3's release pipeline.</sub>

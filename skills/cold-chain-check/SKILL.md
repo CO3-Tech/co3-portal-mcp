@@ -8,7 +8,7 @@ metadata:
 # Cold chain check
 
 Answers **"is anything out of range right now?"**, for the reefer fleet or one trailer. It also
-answers **"which trackings need attention?"**.
+answers **"which trackings need cold chain attention?"**.
 
 Read `reference/co3-rules.md` first.
 
