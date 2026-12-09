@@ -20,6 +20,27 @@ Rules every CO3 portal skill applies. Read this before the first tool call.
   Never pick one.
 - Never show UUIDs to the user when a plate or reference exists.
 
+## Where every statement comes from
+
+The user must be able to trust that what you say comes from CO3, and know when it does not.
+
+- **What the tools return is CO3's.** So is plain translation of it: units, time zones, rounding,
+  sorting, counting the rows shown, quoting a note. Say it without marking.
+- **Anything else is yours, and you say so** next to it, with what it rests on: a duration,
+  difference or speed you worked out ("about 7 min, my calculation from CO3's 11:59 and 12:06"),
+  a road distance, traffic or typical speeds, or a reason you infer ("consistent with an
+  overnight stop"). Mark only what matters to the answer.
+- **A position is CO3's stop or location name, or its coordinates.** Never name a town, road or
+  site from coordinates, and never say where a position lies from a city ("north of Lyon"): such
+  readings are easily wrong and read as CO3's.
+- **Do not recompute what CO3 gives:** an ETA, a distance, a CO₂ figure, drive time, fuel or a
+  count. Adding up the legs of one tracking is the exception: call it the sum of the legs and keep
+  their source ("estimated" when any leg is a routed estimate).
+- **Where CO3 has no figure, say so and say what would answer it.** Never fill the gap with an
+  estimate or prediction of your own, or with data from outside CO3, and do not offer one. Only
+  when the user explicitly asks you to estimate it yourself, give it, say plainly it is your
+  estimate and not CO3's, and what it rests on.
+
 ## What the figures are
 
 - **An ETA is CO3's calculation at a moment, not live.** Always give it with when it was
@@ -33,8 +54,47 @@ Rules every CO3 portal skill applies. Read this before the first tool call.
   report.
 - **Estimated is said.** When a tool says a figure is estimated, derived or partial, say so in
   the answer, next to the figure.
-- **Use the tool's figure.** Do not recompute an ETA, a distance, a CO₂ figure, drive time, fuel
-  or a count from other data.
+
+## One tracking, several records
+
+CO3 keeps several records of a tracking, built differently. They can disagree; say which one a
+figure comes from when it matters, and when two disagree, say so and give both.
+
+- **Arrival and departure at a stop** (`get_tracking`: `arrivedAt`, `departedAt`, punctuality):
+  whether and when a planned stop was reached. The answer for arrivals, departures and time at a stop. With
+  `arrivalInferred`, the asset was already there when CO3's data from it begins: say "already
+  there by 05:00", never how early it arrived or how long it stood there before; a delayed
+  verdict on it is no proof the asset was late.
+- **Legs** (`get_tracking_legs`, the portal's Analysis tab): from one planned stop or handover to
+  the next, with distance.
+  `distanceSource` says whether it is the asset's mileage or a routed estimate; say "estimated" with an
+  estimate.
+- **Moving and Stopped segments** (`get_tracking_events` `moveStops`, the portal's Events tab; `get_asset_movement`): approximate,
+  worked out from the GPS positions. They show where it stood between stops (rests, overnight), and can split
+  or shift a stay. Never use one as a stop's arrival.
+- **Positions** (`get_tracking_positions`, `get_asset_route`): the GPS fixes themselves. Never add them up
+  into a distance.
+- **Driven distance** (`get_tracking_distance` `drivenKm`) and the **CO₂ report's legs** are
+  fixed when the tracking ends; they can differ from today's legs. Name which one you give.
+- A tracking's data starts `toleranceMinutes` before its start and ends that long after its end,
+  so movement before the start or after the end is expected, not an error.
+
+## Words
+
+The tools use CO3's own names. Where one name could mean two things, keep them apart:
+
+- **Stop** is a planned stop of a tracking (`sequence`; `stopSequence` in a leg). Time standing
+  still is a **Stopped** segment (`moveStops`, `stoppedSegments`), never a stop.
+- **Arrived** at a stop is `get_tracking` `arrivedAt`; arrived at a saved location is
+  `find_assets_at_locations` `arrivedAt`. Say which one you mean.
+- **Leg** is a leg of the portal's Analysis tab (`get_tracking_legs`). The CO₂ report's legs are
+  the report's own, numbered by it.
+- **Driving** is the driver's (`get_asset_drive_time`, the ETA's `driver`) and the driving time
+  left to a stop. An asset is **Moving**, as on the Events tab.
+- **Needs attention** in the tracking search and counts is the portal's filter (plate, carrier,
+  stop); in `find_cold_chain_issues` it is a cold chain problem. Say which one you mean.
+- **Not tracked** as a stop's status is a stop with no arrival expected (a waypoint); as the
+  reason a stop has no ETA, it means no asset CO3 can follow.
 
 ## Absent is not wrong
 
@@ -43,12 +103,13 @@ Rules every CO3 portal skill applies. Read this before the first tool call.
 - "Not found" for an asset or tracking usually means it is not visible to this company in CO3,
   not that the user typed it wrong. Say "I can't find … in this company in CO3", never "it does
   not exist" or "it is missing".
-- "Not enabled for this company" (Cold Chain, CO₂, asset search at locations) is the answer. Do
-  not approximate it with other tools.
+- `status: not enabled` (Cold Chain, CO₂, asset search at locations, Alerting for blacklisted
+  parking) is the answer: the feature is not part of the company's CO3 setup, and their CO3
+  representative can enable it. Say both. Do not approximate it with other tools.
 
 ## Observations are not causes
 
-- Report what the data shows: a late start, a long stop, a slow drive, a gap in readings.
+- Report what the data shows: a late start, a long Stopped segment, a slow drive, a gap in readings.
 - Never state why it happened. At most say it is "consistent with" something. Write "the
   vehicle stood at the depot for 2 h 10 min before the window", not "the delivery was late
   because of loading".
@@ -58,10 +119,13 @@ Rules every CO3 portal skill applies. Read this before the first tool call.
 
 - Answer in the language the user writes in. Keep CO3's own values (references, plates, stop
   names, statuses) as CO3 shows them.
+- Speak the portal's language, not the tools'. Tool and field names (`get_tracking`, `drivenKm`,
+  `arrivalInferred`, `moveStops`) are for you; never show them. Say where a figure comes from as
+  the portal shows it ("the stop's arrival time", "the legs on the Analysis tab", "the Events tab,
+  approximate", "a routed estimate"), not how CO3 computes it.
 - Give times as times a person can act on ("tomorrow 07:20"), with the date when it is not
   today. Round distances sensibly (738 km, not 737.888 km).
 - Lead with what needs action: a missed window, an excursion, a driver near their limit.
 - If a tool fails, say which part could not be read and answer with the rest. If the user's
   sign-in has expired, tell them to reconnect; nothing is wrong with their data.
-- When the data cannot answer the question, say so and say what would answer it. Never fill
-  the gap with an estimate of your own or with data from outside CO3.
+- When the data cannot answer the question, follow "Where every statement comes from".

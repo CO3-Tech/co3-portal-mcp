@@ -2,7 +2,7 @@
 name: emissions-report
 description: "CO₂ and emissions of transport as CO3 reports them. Use for: CO₂ of a tracking, trip or shipment; carbon footprint; emissions for a period; ESG, scope 3, GLEC or ISO 14083 figures; convert fuel to CO₂. Holds the rules for a carbon number that survives an audit. Fuel and consumption go to trip-efficiency."
 metadata:
-  tools: get_tracking_co2, get_tracking_distance, search_trackings
+  tools: get_tracking_co2, get_tracking_distance, get_tracking_legs, search_trackings
 ---
 
 # Emissions report
@@ -27,7 +27,10 @@ their own factor, they can, and then it is their number.
    `calculationMethod`, `emissionScope` (well-to-wheel or tank-to-wheel), `primaryDataPercent`
    and per-leg figures.
 3. `get_tracking_distance` only when the user asks about kilometres and the CO₂ report has
-   none.
+   none. `plannedKm` is the planned route, `drivenKm` what was driven (ended trackings with every
+   stop reached only); say which. For a tracking still running or not complete, each leg's
+   distance is in `get_tracking_legs`. The CO₂ report's legs are fixed when the tracking ends and
+   can differ from today's legs: name the source when giving km from both.
 
 ## Reading the result
 
@@ -39,7 +42,8 @@ their own factor, they can, and then it is their number.
   legs that have figures and say the total is incomplete. Never add up a partial total as if
   it were whole.
 - **`status: no data`** means CO3 has not calculated it yet; that is the answer.
-- **Not enabled** for the company is the answer. Do not estimate instead.
+- **`status: not enabled`**: CO₂ reporting is not part of the company's CO3 setup. Say so and
+  that their CO3 representative can enable it. Do not estimate instead.
 
 ## Output
 
@@ -48,8 +52,8 @@ CO₂e — tracking ORDER-2024…
   1,234 kg CO₂e over 612 km
   Method: <method> · Scope: well-to-wheel · 78% primary data
 
-  Leg 1 Wrocław → Poznań  512 kg  (loaded, road)
-  Leg 2 Poznań → Berlin   722 kg  (loaded, road)
+  Leg 1 Wrocław → Poznań  512 kg  (laden, road)
+  Leg 2 Poznań → Berlin   722 kg  (laden, road)
 ```
 
 For several trackings, a table and a sum, with how many trackings are summed and how many had

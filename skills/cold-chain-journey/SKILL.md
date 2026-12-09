@@ -36,7 +36,8 @@ together with the hours it covers.
 - CO3 makes no allowance for pull-down, and the tools do not show set point changes. When an
   excursion starts soon after the reefer or the trip started, say it may be a cool-down the user
   can check. Keep it in the list.
-- Not enabled for the company: say Cold Chain is not enabled in CO3, and stop.
+- `status: not enabled`: Cold Chain is not part of the company's CO3 setup. Say so, say their CO3
+  representative can enable it, and stop. This is guidance, not a fault.
 
 ## Output
 

@@ -1,6 +1,6 @@
 ---
 name: carrier-roster
-description: "Which carriers share assets with the company, how many assets it can see, and in which view. Use for: which carriers are connected; is carrier X connected or invited; consent status; how many assets do we have or monitor permanently; who is our truck shared with; why can't I see an asset or its position."
+description: "Which carriers share assets with the company, how many assets it can see, and in which view. Use for: which carriers are connected; is carrier X connected or invited; consent status; which consent types carriers gave and what each allows; how many assets do we have or monitor permanently; who is our truck shared with; why can't I see an asset or its position."
 metadata:
   tools: list_carriers, count_assets, search_assets, get_asset, get_asset_position, get_asset_sharing
 ---
@@ -27,7 +27,8 @@ can watch live" will promise something that fails. Always say which view a numbe
   count and the per-status counts. Never add the two views up, and never count search rows.
 - **Which carriers:** `list_carriers`, filtered by `search` (name or tax id) or `statuses`. It
   gives the consent status, whether the carrier is on CO3, the consent types and when it
-  connected.
+  connected. Consent types come with the portal's names ("Shipment tracking", "Permanent
+  monitoring", ...) and `consentTypeMeanings` says what each allows: use both as given.
 - **Which assets, in a view:** `search_assets` with `view` (`trackings`, the default, or
   `permanent`). It matches text as CO3 stores it.
 - **Why can't I see this asset:**

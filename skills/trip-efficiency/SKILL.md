@@ -2,7 +2,7 @@
 name: trip-efficiency
 description: "How much fuel a truck burned and its consumption in l/100 km over a window. Use for: fuel used; consumption or fuel economy; how far did it drive; is this truck thirsty; compare fuel across periods. Gives no CO₂: for carbon use emissions-report."
 metadata:
-  tools: get_asset_fuel, get_asset_movement
+  tools: get_asset_fuel, get_asset_movement, get_tracking_legs, get_tracking_distance
 ---
 
 # Trip efficiency
@@ -16,27 +16,36 @@ Read `reference/co3-rules.md` first.
 
 1. `get_asset_fuel` with the plate and `from`/`to` (at most 7 days; default the last 24
    hours). It returns `fuelUsedLitres`, `distanceKm`, `litresPer100Km` and
-   `stoppedPercentOfWindow`.
+   `stoppedPercentOfWindow`, and may add `consumptionNote` or `counterRestarts`.
 2. **Comparing periods:** one call per period, the same length each. Longer than 7 days: split
    it and say so.
-3. **"Where did it stand still?":** `get_asset_movement` for the stops in the same window. The
-   fuel counters cannot attribute litres to a stop, and the tools do not say whether the engine
+3. **"How far did it drive on tracking ORDER-…?":** `get_tracking_legs`. Give each leg's
+   `distanceKm` with its `distanceSource`: the asset's mileage, or a routed estimate (say "estimated"). A leg
+   without a distance has none in CO3; never fill it from positions. A total is the sum of the
+   legs: call it that, and say "estimated" when any leg in it is a routed estimate. For an ended tracking,
+   `get_tracking_distance` may have `drivenKm`, CO3's own driven figure; give that one when it
+   is there.
+4. **"Where did it stand still?":** `get_asset_movement` for the Stopped segments in the same window. The
+   fuel counters cannot attribute litres to a Stopped segment, and the tools do not say whether the engine
    ran while it stood.
 
 ## Reading the result
 
 - **Use the figures as given.** Do not recompute l/100 km from positions.
-- **Always state the stopped share.** Consumption is fuel over distance. Standing with the
+- **Always state the stopped share,** and that it is approximate: it comes from the movement
+  periods, the litres and km from the engine's counters. Consumption is fuel over distance. Standing with the
   engine running burns fuel and adds no kilometres, so a high stopped share can raise l/100 km
   for a reason unrelated to driving. The tools do not say whether the engine ran: present it as a
   possibility, not as what happened.
-- **No figure, with a note:**
-  - a counter going backwards means a reset or a device change;
-  - too many positions means the window is too long;
-  - no fuel counter means a trailer or no engine data.
-
-  Each means fuel use is not known. It is never zero, and never estimated. Suggest a shorter
-  window where the note says so.
+- **`consumptionNote`:** relay it with the figures. A short distance or no odometer means no
+  l/100 km: give the litres (and km) and say why. An unusual l/100 km goes with its note, never
+  alone.
+- **`counterRestarts`:** say a counter restarted at that time; the use across that moment is
+  not counted.
+- **No figure, with a note:** relay the note's reason (no fuel counter, counters that do not
+  match the route or do not move plausibly, too many positions). Each means fuel use is not
+  known. It is never zero, and never estimated. Suggest a shorter window only where the note
+  says so.
 - Only permanently monitored trucks with detailed telemetry have counters.
 
 ## Output

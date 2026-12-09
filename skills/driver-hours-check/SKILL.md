@@ -1,6 +1,6 @@
 ---
 name: driver-hours-check
-description: "How much driving time a truck's driver has left before a break, today and this week, as CO3 computes it. Use for: can the driver finish the route or take another drop; how long until the next break; close to or out of hours; tachograph or EU 561 limits. Not for where it stopped or how long it waited (dwell-and-detention)."
+description: "How much driving time a truck's driver has left before a break, today and this week, as CO3 computes it. Use for: can the driver finish the route or take another drop; how long until the next break; close to or out of hours; tachograph or EU 561 limits. Not for where it stood still or how long it waited (dwell-and-detention)."
 metadata:
   tools: get_asset_drive_time, get_tracking_eta
 ---

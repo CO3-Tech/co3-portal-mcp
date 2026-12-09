@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CO3-Tech/co3-portal-mcp/releases/latest"><img alt="Version" src="https://img.shields.io/badge/version-1.0.10-121A1B"></a>
+  <a href="https://github.com/CO3-Tech/co3-portal-mcp/releases/latest"><img alt="Version" src="https://img.shields.io/badge/version-1.0.11-121A1B"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-121A1B"></a>
   <a href="https://co3.io"><img alt="co3.io" src="https://img.shields.io/badge/co3.io-visit-121A1B"></a>
 </p>
@@ -41,6 +41,7 @@ you choose, and it cannot change anything.
 | **Emissions** | *What was the CO₂ of tracking ORDER-1042, and by which method?* |
 | **Fuel** | *How much fuel did PO12345 use this week?* |
 | **Carriers and assets** | *Which carriers share assets with us?* · *How many assets do we monitor permanently?* |
+| **Locations** | *Which trucks are at our depot now?* · *Which of our locations have a Recalibrate suggestion?* · *Which of our locations are blacklisted for parking?* |
 
 Ask in your own language. Answers come back in the language you write in.
 
@@ -48,8 +49,10 @@ Ask in your own language. Answers come back in the language you write in.
 
 - A **CO3 portal account**. You sign in with it when your assistant first connects.
 - An AI assistant from the list below.
-- Some answers depend on what your company has in CO3. Cold chain answers need Cold Chain, and
-  CO₂ answers need CO₂ reporting. Where a feature is not enabled, the assistant says so.
+- Some answers depend on what your company has in CO3. Cold chain answers need Cold Chain,
+  CO₂ answers need CO₂ reporting, blacklisted parking locations need Alerting, and Recalibrate
+  suggestions appear only where CO3 has switched Recalibrate on. Where a
+  feature is not enabled, the assistant says so and that your CO3 representative can enable it.
 
 The connection address, for any assistant that asks for one, is:
 
@@ -215,5 +218,5 @@ Your assistant chooses the skill. You only ask the question.
 
 ---
 
-<sub>CO3 Portal 1.0.10 · © CO3 · Plugin files licensed under the [Apache License 2.0](LICENSE).
+<sub>CO3 Portal 1.0.11 · © CO3 · Plugin files licensed under the [Apache License 2.0](LICENSE).
 This repository is published automatically from CO3's release pipeline.</sub>

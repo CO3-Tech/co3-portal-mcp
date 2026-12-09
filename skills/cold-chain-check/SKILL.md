@@ -45,7 +45,8 @@ A live reading is not a grade, and a grade is not a live reading. Say which one 
 - **No reading** for a trailer is not a broken reefer. It means CO3 received none.
 - In the issues list: an **ungraded zone** comes with its reason, and a **door opening away
   from a stop** is CO3's flag.
-- Not enabled for the company: say Cold Chain is not enabled in CO3, and stop.
+- `status: not enabled`: Cold Chain is not part of the company's CO3 setup. Say so, say their CO3
+  representative can enable it, and stop. This is guidance, not a fault.
 
 ## Output
 
