@@ -2,7 +2,7 @@
 name: cold-chain-journey
 description: "Whether a refrigerated load kept its temperature over a whole journey or window, as evidence. Use for: did it stay cold the whole way; can I accept this load; HACCP or audit evidence; temperature history of a tracking, a trailer, a day; when did it go out of range. For a reading right now use cold-chain-check."
 metadata:
-  tools: get_tracking_cold_chain, get_asset_cold_chain
+  tools: get_tracking_cold_chain, get_asset_cold_chain, get_asset_advanced_data_readings
 ---
 
 # Cold chain journey
@@ -71,5 +71,6 @@ the minimum duration.
 - **The product's temperature.** CO3 grades the air in the unit.
 - **A window longer than 7 days for a trailer in one call.** Split it.
 - **Trailers not permanently monitored by the company.** Their readings are not visible here.
-- **Every raw reading.** CO3's portal tools give the grading, not a reading-by-reading
-  export.
+- **A grading of its own from raw readings.** The stored temperatures are in the asset's Advanced
+  data readings (`get_asset_advanced_data_readings`), but whether the unit held its range is CO3's
+  grading.
